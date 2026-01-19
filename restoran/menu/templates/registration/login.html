@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="col-md-4">
+        <div class="card shadow-lg">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold text-danger">Login Staff</h3>
+                    <p class="text-muted">Masuk untuk mengelola menu</p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if form.errors %}
+                        <div class="alert alert-danger small p-2">
+                            Username atau password salah.
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        {{ form.username }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        {{ form.password }}
+                    </div>
+
+                    <button type="submit" class="btn btn-danger w-100 py-2">Masuk</button>
+                </form>
+            </div>
+            <div class="card-footer text-center bg-light small">
+                <a href="{% url 'web-menu' %}" class="text-decoration-none">← Kembali ke Menu</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Merapikan input login bawaan Django
+    document.getElementById('id_username').classList.add('form-control');
+    document.getElementById('id_password').classList.add('form-control');
+</script>
+{% endblock %}
