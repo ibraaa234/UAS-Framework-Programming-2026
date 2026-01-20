@@ -14,6 +14,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # 3rd Party
     'rest_framework',
+    'rest_framework.authtoken',
     'drf_yasg',
     # My Apps
     'menu',
@@ -72,3 +73,14 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # Login Settings
 LOGIN_REDIRECT_URL = 'web-menu'
 LOGOUT_REDIRECT_URL = 'login'
+
+# TAMBAHKAN DI BAGIAN BAWAH FILE
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',  # Login via Token
+        'rest_framework.authentication.SessionAuthentication', # Opsional: buat test di browser
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly', # Baca boleh semua, Edit harus login
+    ],
+}

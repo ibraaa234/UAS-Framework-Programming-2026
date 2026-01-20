@@ -22,15 +22,10 @@ class PesananViewSet(viewsets.ModelViewSet):
 
 # --- WEB VIEWS (PUBLIC) ---
 def web_menu_list(request):
-    query = request.GET.get('q')
-    menus = Menu.objects.all()
-    if query:
-        menus = menus.filter(
-            Q(nama__icontains=query) | 
-            Q(deskripsi__icontains=query) |
-            Q(kategori__nama__icontains=query)
-        )
-    return render(request, 'menu_list.html', {'menus': menus, 'query': query})
+    return render(request, 'menu_list.html')
+
+def web_login(request):
+    return render(request, 'login_frontend.html')
 
 def web_pesanan_list(request):
     pesanan = Pesanan.objects.all().order_by('-tanggal')
@@ -44,6 +39,9 @@ def tambah_pesanan(request, menu_id):
         Pesanan.objects.create(menu=menu_item, nama_pelanggan=nama_pelanggan, jumlah=jumlah)
         return redirect('web-pesanan')
     return redirect('web-menu')
+
+def web_form_menu(request):
+    return render(request, 'form_frontend.html')
 
 # --- CRUD VIEWS (SECURE) ---
 class MenuCreateView(LoginRequiredMixin, CreateView):

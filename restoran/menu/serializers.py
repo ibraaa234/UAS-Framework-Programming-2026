@@ -7,9 +7,13 @@ class KategoriSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class MenuSerializer(serializers.ModelSerializer):
+    # TAMBAHAN: Kita buat field baru khusus untuk membaca nama kategori
+    kategori_nama = serializers.CharField(source='kategori.nama', read_only=True)
+
     class Meta:
         model = Menu
-        fields = '__all__'
+        # Pastikan 'kategori_nama' dimasukkan ke dalam fields
+        fields = ['id', 'kategori', 'kategori_nama', 'nama', 'harga', 'deskripsi']
 
 class PesananSerializer(serializers.ModelSerializer):
     class Meta:
